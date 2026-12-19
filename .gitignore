@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+release-fixed/win-unpacked/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example

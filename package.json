@@ -1,0 +1,43 @@
+{
+  "name": "textcraft-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "description": "Офлайн-приложение для копирайтеров с AI-редактором",
+  "author": "TextCraft AI",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "desktop": "npm run build && electron electron/main.cjs",
+    "dist": "npm run build && electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "latest",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest"
+  },
+  "build": {
+    "appId": "ai.textcraft.app",
+    "productName": "TextCraft AI",
+    "directories": { "output": "release-fixed" },
+    "files": ["dist/**/*", "electron/**/*", "package.json"],
+    "win": {
+      "target": ["nsis", "portable"],
+      "artifactName": "TextCraft-AI-${version}-${arch}-Portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TextCraft AI",
+      "artifactName": "TextCraft-AI-${version}-${arch}-Setup.${ext}"
+    }
+  }
+}
